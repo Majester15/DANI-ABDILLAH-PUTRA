@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elite Student Profile</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:#0f0f1a;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* NAVBAR */
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    padding:20px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(0,0,0,0.6);
+    backdrop-filter:blur(10px);
+    z-index:1000;
+}
+
+nav h1{
+    font-weight:800;
+    letter-spacing:2px;
+    color:gold;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+nav ul li{
+    cursor:pointer;
+    transition:0.3s;
+}
+
+nav ul li:hover{
+    color:gold;
+}
+
+/* HERO SECTION */
+.hero{
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    text-align:center;
+    background:linear-gradient(135deg,#141e30,#243b55);
+}
+
+.hero img{
+    width:200px;
+    height:200px;
+    border-radius:50%;
+    border:4px solid gold;
+    box-shadow:0 0 40px gold;
+    margin-bottom:20px;
+    transition:0.5s;
+    object-fit:cover;
+}
+
+.hero img:hover{
+    transform:scale(1.1) rotate(5deg);
+}
+
+.hero h2{
+    font-size:40px;
+    font-weight:800;
+}
+
+.hero p{
+    opacity:0.7;
+}
+
+/* SECTION STYLE */
+section{
+    padding:80px 100px;
+}
+
+.section-title{
+    font-size:28px;
+    margin-bottom:40px;
+    border-left:5px solid gold;
+    padding-left:15px;
+}
+
+/* ABOUT */
+.about{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+}
+
+.card{
+    background:rgba(255,255,255,0.05);
+    padding:25px;
+    border-radius:15px;
+    backdrop-filter:blur(10px);
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 25px rgba(255,215,0,0.4);
+}
+
+/* SKILLS */
+.skill{
+    margin-bottom:20px;
+}
+
+.skill-bar{
+    height:10px;
+    background:#333;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.skill-bar span{
+    display:block;
+    height:100%;
+    background:gold;
+    border-radius:20px;
+}
+
+/* GALLERY */
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+}
+
+.gallery img{
+    width:100%;
+    border-radius:15px;
+    transition:0.4s;
+}
+
+.gallery img:hover{
+    transform:scale(1.05);
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:20px;
+    background:#111;
+    opacity:0.7;
+}
+
+/* ANIMATION */
+.fade{
+    opacity:0;
+    transform:translateY(40px);
+    transition:1s;
+}
+
+.fade.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+@media(max-width:900px){
+    .about{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <h1>STUDENT ELITE</h1>
+    <ul>
+        <li onclick="scrollToSection('about')">Tentang</li>
+        <li onclick="scrollToSection('skills')">Skill</li>
+        <li onclick="scrollToSection('gallery')">Galeri</li>
+    </ul>
+</nav>
+
+<div class="hero">
+    <!-- FOTO SUDAH DIGANTI DI SINI -->
+    <img src="https://files.catbox.moe/hq9j81.jpg" alt="Foto Dani">
+    <h2>Dani Abdillah Putra</h2>
+    <p>Kelas XII 9 IPC • SMA Negeri 1 Gondang</p>
+</div>
+
+<section id="about" class="fade">
+    <div class="section-title">Tentang Saya</div>
+    <div class="about">
+        <div class="card">
+            <h3>Data Diri</h3>
+            <p><b>Nama:</b> Dani Abdillah Putra</p>
+            <p><b>Kelas:</b> XII 9 IPC</p>
+            <p><b>Sekolah:</b> SMA Negeri 1 Gondang</p>
+            <p><b>Cita-cita:</b> Pengusaha & TNI</p>
+        </div>
+
+        <div class="card">
+            <h3>Hobi & Minat</h3>
+            <p>• Olahraga</p>
+            <p>• Fotografi</p>
+            <p>• Lari</p>
+            <p>• Voli</p>
+        </div>
+    </div>
+</section>
+
+<section id="skills" class="fade">
+    <div class="section-title">Skill Level</div>
+
+    <div class="skill">
+        Voli
+        <div class="skill-bar"><span style="width:90%"></span></div>
+    </div>
+
+    <div class="skill">
+        Lari
+        <div class="skill-bar"><span style="width:85%"></span></div>
+    </div>
+
+    <div class="skill">
+        Berenang
+        <div class="skill-bar"><span style="width:75%"></span></div>
+    </div>
+
+    <div class="skill">
+        Basket
+        <div class="skill-bar"><span style="width:80%"></span></div>
+    </div>
+</section>
+
+<section id="gallery" class="fade">
+    <div class="section-title">Galeri</div>
+    <div class="gallery">
+        <img src="https://picsum.photos/300?1">
+        <img src="https://picsum.photos/300?2">
+        <img src="https://picsum.photos/300?3">
+        <img src="https://picsum.photos/300?4">
+    </div>
+</section>
+
+<footer>
+    © 2026 Dani Abdillah Putra | UPRAK INFORMATIKA
+</footer>
+
+<script>
+function scrollToSection(id){
+    document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+const fades = document.querySelectorAll('.fade');
+window.addEventListener('scroll',()=>{
+    fades.forEach(fade=>{
+        const rect = fade.getBoundingClientRect();
+        if(rect.top < window.innerHeight - 100){
+            fade.classList.add('show');
+        }
+    });
+});
+</script>
+
+</body>
+</html>
